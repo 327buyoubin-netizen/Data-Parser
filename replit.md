@@ -77,6 +77,26 @@ Preferred communication style: Simple, everyday language.
 - **@replit/vite-plugin-cartographer**: Development tooling
 - **@replit/vite-plugin-dev-banner**: Development banner
 
+### Netlify Deployment
+- **Configuration**: `netlify.toml` at project root
+- **Build Command**: `npx vite build`
+- **Publish Directory**: `dist/public`
+- **Functions**: `netlify/functions/`
+- **Serverless Function**: `netlify/functions/radar.ts` - handles API requests
+
+**Deployment Steps**:
+1. Connect GitHub repository to Netlify
+2. Netlify auto-detects `netlify.toml` configuration
+3. Build runs `npx vite build` to create static frontend
+4. API requests (`/api/*`) are redirected to Netlify Functions
+
+**API Redirects**:
+- `/api/radar/*` → `/.netlify/functions/radar/:splat` (radar API function)
+- `/*` → `/index.html` (SPA fallback for client-side routing)
+
+**Functions Bundling**:
+- TypeScript functions are bundled with esbuild (`node_bundler = "esbuild"`)
+
 ### Future Integration (Planned)
 - **Danawa Auto API**: External data source for Korean car sales statistics
   - Domestic: `https://auto.danawa.com/auto/?Month=YYYY-MM-00&Nation=domestic&Tab=Model&Work=record`
